@@ -62,6 +62,108 @@ flutter test
 flutter run
 ```
 
+## Android / iOS エミュレーターでの動作確認
+
+### 0. 共通の事前チェック
+
+```bash
+flutter doctor -v
+flutter pub get
+flutter analyze
+```
+
+### 1. Android エミュレーターで確認
+
+1. Android Emulator を起動
+
+`emulator: command not found` の場合は、まずフルパスで実行します。
+
+```bash
+$HOME/Library/Android/sdk/emulator/emulator -list-avds
+$HOME/Library/Android/sdk/emulator/emulator -avd <AVD名>
+```
+
+`emulator` コマンドを常用する場合は PATH を追加します。
+
+```bash
+echo 'export ANDROID_SDK_ROOT=$HOME/Library/Android/sdk' >> ~/.zshrc
+echo 'export PATH=$PATH:$ANDROID_SDK_ROOT/emulator:$ANDROID_SDK_ROOT/platform-tools' >> ~/.zshrc
+source ~/.zshrc
+emulator -list-avds
+```
+
+2. デバイス認識を確認
+
+```bash
+flutter devices
+```
+
+3. アプリを起動
+
+```bash
+flutter run -d emulator-5554
+```
+
+`emulator-5554` は環境により異なるため、`flutter devices` の表示IDを使用してください。
+
+4. 確認ポイント
+
+- ログイン画面から「接続設定」を開いて API URL を設定できる
+- 投稿一覧取得ができる
+- 新規投稿、編集保存ができる
+- 画像選択(ライブラリ/カメラ)後に保存できる
+
+### 2. iOS シミュレーターで確認
+
+1. iOS Simulator を起動
+
+```bash
+open -a Simulator
+```
+
+2. 利用可能デバイスを確認
+
+```bash
+xcrun simctl list devices available
+flutter devices
+```
+
+3. アプリを起動
+
+```bash
+flutter run -d "iPhone 16"
+```
+
+`"iPhone 16"` は例です。`flutter devices` の表示名に合わせて指定してください。
+
+4. 確認ポイント
+
+- ログイン、投稿一覧、新規投稿、編集保存ができる
+- ライブラリ選択から画像添付できる
+- 画像付き編集時に保存処理が完了する
+
+### 3. 実行中のデバッグ操作
+
+`flutter run` 実行中は次のキー操作が使えます。
+
+- `r`: Hot reload
+- `R`: Hot restart
+- `q`: 終了
+
+### 4. よく使うログ確認コマンド
+
+```bash
+flutter logs
+```
+
+API の通信ログは `I/flutter` の `[API][GET]` / `[API][POST]` / `[API][PATCH]` を確認します。
+
+### 5. エミュレーター確認時の注意
+
+- Android エミュレーターの API URL は通常 `https://10.0.2.2`
+- iOS シミュレーターの API URL は通常 `https://localhost` (環境により `https://127.0.0.1`)
+- 一部環境では `/api` が 404 で `/baser/api` が有効です。本アプリは自動フォールバックします
+
 ## 初回利用フロー
 
 1. ログイン画面で「接続設定」を開く
@@ -145,3 +247,8 @@ flutter run
 - `lib/services`: API通信、設定、画像、下書き
 - `lib/models`: ドメインモデル
 - `test`: テスト
+
+## 参考画面（開発中のものです）
+<img width="568" height="1084" alt="スクリーンショット 2026-06-25 10 21 21" src="https://github.com/user-attachments/assets/e01330bc-5fbe-4bfc-bc1d-feb0caaec49b" />
+<img width="568" height="1084" alt="スクリーンショット 2026-06-25 10 25 28" src="https://github.com/user-attachments/assets/1f82b628-64b9-4fc3-a33d-4530d84a8cd1" />
+<img width="568" height="1084" alt="スクリーンショット 2026-06-25 10 25 35" src="https://github.com/user-attachments/assets/d18bdeeb-1c39-4233-8081-ea52d0cf44dc" />
